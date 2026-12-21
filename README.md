@@ -31,8 +31,13 @@ Keep it small on purpose: stars, rewards and celebrations. **Rewards don't use u
 ## Install
 Needs Home Assistant 2026.2 or newer.
 
-**With HACS:** [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=FarmerJack69&repository=star-time&category=integration)
-or add `https://github.com/FarmerJack69/star-time` as a custom repository (type: Integration), install Star Time, then restart Home Assistant.
+**From the Marketplace (Home Assistant 2026.11 and newer):**
+
+[![Open Star Time in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=FarmerJack69&repository=star-time&category=integration)
+
+Click the button, choose your Home Assistant, then download Star Time and restart. If the button doesn't work for you, add `https://github.com/FarmerJack69/star-time` to the Marketplace as a custom repository (type: Integration), then download it.
+
+**With HACS (before 2026.11):** add `https://github.com/FarmerJack69/star-time` as a custom repository (type: Integration), download Star Time, then restart.
 
 **By hand:** copy `custom_components/star_time` into your `config/custom_components` folder and restart.
 
