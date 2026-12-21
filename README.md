@@ -19,6 +19,8 @@ Hold a button and a star whooshes into the jar. A little star character in your 
 |---|---|---|
 | ![Celebration](docs/images/celebrate.png) | ![Count my stars](docs/images/count.png) | ![Phone](docs/images/phone.png) |
 
+💬 **Questions, ideas or screenshots of your own?** Come and say hi on the [Home Assistant forum thread](https://community.home-assistant.io/t/star-time-a-star-chart-little-kids-actually-love-custom-integration-card/1040735).
+
 ## What it isn't
 Star Time is not a chore planner. There are plenty of good chore and task integrations for Home Assistant already, with schedules, approvals and points to spend. Star Time is the bit they don't do: a simple, cheerful star chart for young children, like the paper one on the fridge, but it cheers.
 
