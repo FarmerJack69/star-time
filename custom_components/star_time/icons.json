@@ -1,0 +1,11 @@
+{
+  "entity": {"sensor": {"stars": {"default": "mdi:star-face"}}},
+  "services": {
+    "give_star": {"service": "mdi:star-plus"},
+    "undo_star": {"service": "mdi:undo"},
+    "claim_reward": {"service": "mdi:gift"},
+    "set_total": {"service": "mdi:counter"},
+    "new_start": {"service": "mdi:restart"},
+    "import_chart": {"service": "mdi:import"}
+  }
+}

@@ -1,0 +1,63 @@
+give_star:
+  fields:
+    child: &child
+      required: true
+      selector:
+        entity:
+          integration: star_time
+          domain: sensor
+    stars:
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+    label:
+      example: Being kind
+      selector:
+        text:
+    emoji:
+      example: "💖"
+      selector:
+        text:
+undo_star:
+  fields:
+    child: *child
+    entry_id:
+      selector:
+        number:
+          min: 0
+          mode: box
+claim_reward:
+  fields:
+    child: *child
+    reward:
+      required: true
+      example: Ice cream
+      selector:
+        text:
+    had:
+      default: true
+      selector:
+        boolean:
+set_total:
+  fields:
+    child: *child
+    total:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 999
+          mode: box
+new_start:
+  fields:
+    child: *child
+import_chart:
+  fields:
+    child: *child
+    chart:
+      required: true
+      selector:
+        object:

@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Star Time card test page (pretend Home Assistant, made-up children)</title>
+<!-- Served from the repo root by run_card_checks.py. Start totals: ?t={"poppy":14,"max":19}. Pretend PIN: 1234. -->
+<body style="margin:0;--header-height:56px;background:#111"><div style="height:56px"></div>
+<script type="module" src="/custom_components/star_time/frontend/star-time-card.js"></script>
+<script type="module">
+const KIDS={
+ poppy:{name:'Poppy',theme:'purple',jobs:[['💖','Being kind'],['🎒','Doing my jobs'],['🍎','Healthy habits'],['🌟','Brilliant behaviour'],['👂','Good listening'],['🧸','Good tidying']],rewards:[['🍫','Chocolate bar',15],['🛍️','Small treat from the shop',25],['🌙','Late night Saturday',35],['🍕','Takeaway for tea',50],['🎡','Big day out',100]]},
+ max:{name:'Max',theme:'yellow',jobs:[['🚽','Using the potty'],['🙏',"P's & T's"],['🍽️','Eating up'],['😴','Slept all night'],['👟','Shoes on'],['🧸','Good tidying']],rewards:[['🍦','Ice cream',20],['🧸','New toy',40],['🐮','Farm trip',60]]},
+ ivy:{name:'Ivy',theme:'green',jobs:[['🦷','Brushing teeth'],['📚','Reading'],['🧸','Good tidying'],['💖','Being kind']],rewards:[['🎈','Balloon',10],['🦁','Zoo trip',50]]},
+ leo:{name:'Leo',theme:'blue',jobs:[['👟','Shoes on'],['🍽️','Eating up'],['😴','Slept all night'],['🙏',"P's & T's"],['🧸','Good tidying']],rewards:[['🍦','Ice cream',15],['🚂','Train ride',40]]}};
+const Q=new URLSearchParams(location.search),T={poppy:0,max:0,ivy:2,leo:5,...JSON.parse(Q.get('t')||'{}')};
+const LOOK=JSON.parse(Q.get('look')||'{}'),SAY={};  // look: {"poppy":["pink","crown"]} colour and bow/crown/none
+window.spoken=[];  // what the screen would say; fake voices, as headless Chrome has none
+try{speechSynthesis.speak=u=>spoken.push(u.text);speechSynthesis.cancel=()=>{};speechSynthesis.getVoices=()=>[{name:'Test British',lang:'en-GB'},{name:'Test American',lang:'en-US'}];}catch(e){}
+const C={};window.calls=[];
+for(const k of Object.keys(KIDS).slice(0,+(Q.get('n')||2))){const a=KIDS[k],log=[];
+ for(let i=0;i<Math.min(T[k],4);i++){const j=a.jobs[i];log.push({id:1000-i,t:new Date().toISOString(),n:1,e:j[0],l:j[1]});}
+ C[k]={name:a.name,theme:(LOOK[k]||[])[0]||a.theme,total:T[k],rev:1,claims:{},log,jobs:a.jobs.map((j,i)=>({id:'j'+(i+1),e:j[0],l:j[1],n:1})),rewards:a.rewards.map((r,i)=>({id:'r'+(i+1),e:r[0],l:r[1],n:r[2]}))};}
+const subs=new Set(),snap=()=>({children:Object.keys(C).map(id=>({id,accessory:(LOOK[id]||[])[1]||null,say_as:SAY[id]||null,chart:C[id]})),quiet_start:'20:00:00',quiet_end:'06:00:00'});
+const tell=()=>{const s=snap();subs.forEach(f=>f(s));};
+const fail=(code,message)=>{const e=new Error(message);e.code=code;throw e;};
+let pass=null,PIN='1234';window.moveOn=k=>{C[k]={...C[k],rev:C[k].rev+1};tell();};  // someone else changed the chart
+const ws=async m=>{calls.push(m);const k=m.child,c=C[k]?{...C[k]}:null;
+ if(m.type==='star_time/unlock'){if(window.pinWait)fail('pin',`Too many wrong tries. Wait ${pinWait} seconds`);if(m.pin!==PIN)fail('pin',"That PIN isn't right");pass='p'+Math.random();return{pass,ends:0};}
+ if(m.type==='star_time/change_pin'){if(m.pass!==pass)fail('pin','Please enter the grown-up PIN again');PIN=m.new_pin;pass=null;return{};}
+ if(m.type==='star_time/add_child'){if(m.pass!==pass)fail('pin','Please enter the grown-up PIN again');const id=m.name.toLowerCase();if(C[id])fail('stars',`There's already a child called ${m.name}`);
+  C[id]={name:m.name,theme:m.theme,total:0,rev:1,claims:{},log:[],jobs:[{id:'j1',e:'💖',l:'Being kind',n:1}],rewards:[{id:'r1',e:'🍦',l:'Ice cream',n:10}]};LOOK[id]=[m.theme,m.accessory];setTimeout(tell);return{child:id};}
+ if(!c)fail('stars',"There's no child with that chart");c.rev++;
+ if(m.type==='star_time/give_star'){c.total+=m.stars;c.log=[{id:Date.now(),t:new Date().toISOString(),n:m.stars,e:m.emoji,l:m.label},...c.log];}
+ else if(m.type==='star_time/undo'){const h=c.log.find(q=>q.id===m.entry_id);if(!h)fail('stars','That star has already been taken off');c.total-=h.n;c.log=c.log.filter(q=>q!==h);}
+ else if(m.type==='star_time/claim'){c.claims={...c.claims};if(m.had)c.claims[m.reward]='2026-01-01';else delete c.claims[m.reward];}
+ else if(m.type==='star_time/edit'){if(m.pass!==pass)fail('pin','Please enter the grown-up PIN again');
+  if(m.rev!==undefined&&m.rev!==C[k].rev)fail('stars','The chart changed while you were editing. Please look again and redo it');
+  if(m.op==='set_lists'){c.jobs=m.jobs;c.rewards=m.rewards;}if(m.op==='set_total')c.total=m.total;if(m.op==='new_start'){c.total=0;c.log=[];c.claims={};}if(m.op==='set_say_as'){SAY[k]=m.say_as;c.rev--;}}
+ C[k]=c;setTimeout(tell);return{total:c.total,rev:c.rev,entry_id:c.log[0]?.id};};
+const connection={subscribeMessage:async(cb,m)=>{window.subMsg=m;subs.add(cb);setTimeout(()=>cb(snap()));return()=>subs.delete(cb);}};
+const el=document.createElement('star-time-card');window.el=el;el.setConfig({});
+el.hass={states:{},connection,callWS:ws};document.body.append(el);
+</script>

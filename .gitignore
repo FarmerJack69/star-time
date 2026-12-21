@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/card/shot-*.png
+tests/card/look-*.png
+tests/card/count-*.png
+tests/card/add-child.png

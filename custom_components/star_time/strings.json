@@ -1,0 +1,211 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Star Time",
+        "description": "Choose a grown-up PIN. It keeps children out of the grown-up screen (lists, rewards, totals and new chart). Giving a star never needs it. It isn't real security, just a door the children can't open.",
+        "data": {
+          "pin": "Grown-up PIN (4 to 8 numbers)"
+        }
+      }
+    },
+    "error": {
+      "bad_pin": "Use 4 to 8 numbers."
+    },
+    "abort": {
+      "single_instance_allowed": "Star Time is already set up. Add children underneath it."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Star Time settings",
+        "data": {
+          "new_pin": "New grown-up PIN (leave blank to keep it)",
+          "quiet_start": "Quiet from",
+          "quiet_end": "Quiet until"
+        },
+        "data_description": {
+          "quiet_start": "No sounds or voice between these times.",
+          "new_pin": "Forgotten the PIN? Set a new one here. This also ends any wrong-tries pause."
+        }
+      }
+    },
+    "error": {
+      "bad_pin": "Use 4 to 8 numbers."
+    }
+  },
+  "config_subentries": {
+    "child": {
+      "entry_type": "Child",
+      "initiate_flow": {
+        "user": "Add a child"
+      },
+      "step": {
+        "user": {
+          "title": "Add a child",
+          "data": {
+            "name": "Name",
+            "theme": "Colour",
+            "accessory": "Wears",
+            "say_as": "Say it like this"
+          },
+          "data_description": {
+            "say_as": "Only if the screen says the name wrong. Try splitting it up, or spelling it like a word that rhymes. The name on screen doesn't change."
+          }
+        },
+        "reconfigure": {
+          "title": "Change child",
+          "data": {
+            "name": "Name",
+            "theme": "Colour",
+            "accessory": "Wears",
+            "say_as": "Say it like this"
+          },
+          "data_description": {
+            "say_as": "Only if the screen says the name wrong. Try splitting it up, or spelling it like a word that rhymes. The name on screen doesn't change."
+          }
+        }
+      },
+      "error": {
+        "no_name": "Please give a name.",
+        "same_name": "There's already a child with that name."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "selector": {
+    "theme": {
+      "options": {
+        "purple": "Purple",
+        "yellow": "Yellow",
+        "pink": "Pink",
+        "blue": "Blue",
+        "green": "Green",
+        "orange": "Orange"
+      }
+    },
+    "accessory": {
+      "options": {
+        "bow": "A bow",
+        "crown": "A crown",
+        "none": "Nothing"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "stars": {
+        "name": "Stars",
+        "unit_of_measurement": "stars"
+      }
+    }
+  },
+  "exceptions": {
+    "not_a_child": {
+      "message": "{entity_id} isn't a Star Time child."
+    },
+    "not_loaded": {
+      "message": "Star Time isn't running right now."
+    },
+    "stars_error": {
+      "message": "{message}"
+    }
+  },
+  "services": {
+    "give_star": {
+      "name": "Give a star",
+      "description": "Gives a child one or more stars. Celebrations show on the star screen.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        },
+        "stars": {
+          "name": "Stars",
+          "description": "How many, 1 to 10."
+        },
+        "label": {
+          "name": "What for",
+          "description": "Shown in the list of stars."
+        },
+        "emoji": {
+          "name": "Picture",
+          "description": "An emoji."
+        }
+      }
+    },
+    "undo_star": {
+      "name": "Undo a star",
+      "description": "Takes a star back off. Leave the entry blank for the newest one.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        },
+        "entry_id": {
+          "name": "Entry",
+          "description": "The entry_id from the star given event."
+        }
+      }
+    },
+    "claim_reward": {
+      "name": "Mark a reward as had",
+      "description": "Ticks a reward off. The star total doesn't change.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        },
+        "reward": {
+          "name": "Reward",
+          "description": "The reward's words, as on the chart."
+        },
+        "had": {
+          "name": "Had it",
+          "description": "Turn off to untick it."
+        }
+      }
+    },
+    "set_total": {
+      "name": "Set star total",
+      "description": "A grown-up correction. Doesn't set off a celebration.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        },
+        "total": {
+          "name": "Total",
+          "description": "The new total."
+        }
+      }
+    },
+    "new_start": {
+      "name": "New chart",
+      "description": "Back to 0 stars. Jobs and rewards are kept.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        }
+      }
+    },
+    "import_chart": {
+      "name": "Import a chart",
+      "description": "Replaces a child's chart with one from the original star page.",
+      "fields": {
+        "child": {
+          "name": "Child",
+          "description": "The child's stars sensor."
+        },
+        "chart": {
+          "name": "Chart",
+          "description": "Total, jobs, rewards, claims and log."
+        }
+      }
+    }
+  }
+}
