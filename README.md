@@ -14,10 +14,13 @@ Hold a button and a star whooshes into the jar. A little star character in your 
 - 🎀 **Their own star.** Six colours, with a bow, a crown or nothing.
 - 👆 **Hold to give a star**, so a tap by a toddler doesn't count.
 - 😌 **Calm mode** for children who find movement too much. It follows the tablet's "reduce motion" setting.
+- 🎄 **Snowy Christmas:** switch it on in Grown-ups for falling snow, fairy lights, Christmas trees, igloos, Santa hats and a cheeky elf on every jar.
 
 | Reaching a reward | Counting the stars back in | On a phone |
 |---|---|---|
 | ![Celebration](docs/images/celebrate.png) | ![Count my stars](docs/images/count.png) | ![Phone](docs/images/phone.png) |
+
+![Snowy Christmas at night](docs/images/christmas.png)
 
 💬 **Questions, ideas or screenshots of your own?** Come and say hi on the [Home Assistant forum thread](https://community.home-assistant.io/t/star-time-a-star-chart-little-kids-actually-love-custom-integration-card/1040735).
 

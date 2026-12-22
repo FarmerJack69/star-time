@@ -117,6 +117,13 @@ with sync_playwright() as p:
     check('ones wait until the tens are counted', pg.locator('.cnn').inner_text() == '0' and 'big 10s first' in pg.locator('.cnt').inner_text())
     pg.locator('.cn .cs[data-v="10"]').first.click(force=True); pg.wait_for_timeout(100)
     check('a big star counts as 10', pg.locator('.cnn').inner_text() == '10'); click('.cn [data-act=cnx]')
+    # Snowy Christmas
+    grown(); click('[data-act=xmas]'); pg.wait_for_timeout(200)
+    check('Snowy Christmas switches on from Grown-ups', pg.evaluate("el.shadowRoot.querySelector('.w').classList.contains('xmas')") and 'Snowy Christmas on' in pg.locator('.ov').inner_text())
+    click('[data-act=shut]'); pg.wait_for_timeout(300)
+    check('snow, elves and Santa hats appear', pg.locator('.sn i').count() > 20 and pg.locator('.kid .elf').count() >= 1 and pg.locator('.gl i').count() > 20)
+    grown(); click('[data-act=xmas]'); click('[data-act=shut]'); pg.wait_for_timeout(200)
+    check('and switches off again', not pg.evaluate("el.shadowRoot.querySelector('.w').classList.contains('xmas')") and pg.locator('.kid .elf').count() == 0)
     # Calm mode
     grown(); click('[data-act=calm]'); pg.wait_for_timeout(100)
     check('calm switch stops the movement', pg.evaluate("el.hasAttribute('calm') && getComputedStyle(el.shadowRoot.querySelector('h1 span')).animationName === 'none'"))

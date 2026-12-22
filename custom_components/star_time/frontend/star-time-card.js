@@ -34,8 +34,8 @@ const starPts=(R,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.P
 const plural=n=>n===1?'1 star':n+' stars';
 const rnd=seed=>{let x=Math.sin(seed*127.1+11.7)*43758.5453;return x-Math.floor(x);};
 
-function buddy(t,a){const c=THEME[t]||THEME.purple;a=ACC(t,a);
- const hat=a==='none'?'':a==='crown'
+function buddy(t,a,x){const c=THEME[t]||THEME.purple;a=ACC(t,a);
+ const hat=x?SANTA:a==='none'?'':a==='crown'
   ?`<g transform="translate(0,-86)"><path d="M-34 12 L-38 -26 L-16 -6 L0 -36 L16 -6 L38 -26 L34 12Z" fill="#ff8a3d" stroke="#d9600a" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-36" r="6" fill="#fff"/><circle cx="-38" cy="-26" r="6" fill="#fff"/><circle cx="38" cy="-26" r="6" fill="#fff"/></g>`
   :`<g transform="translate(26,-78) rotate(16)"><path d="M0 0 C-14 -26 -46 -24 -42 0 C-46 24 -14 24 0 0Z M0 0 C14 -26 46 -24 42 0 C46 24 14 24 0 0Z" fill="${c.bow}" stroke="${c.bowE}" stroke-width="4" stroke-linejoin="round"/><circle r="9" fill="${c.cheek}" stroke="${c.bowE}" stroke-width="4"/></g>`;
  return `<g class="bud"><g class="legs" stroke="${c.edge}" stroke-width="13" stroke-linecap="round"><path d="M-26 66 L-30 104"/><path d="M26 66 L30 104"/></g>
@@ -54,7 +54,7 @@ function balloon(x,y,r,col,txt,hx,hy,i){
  <ellipse cx="${x-r*.38}" cy="${y-r*.5}" rx="${r*.2}" ry="${r*.32}" fill="#fff" opacity=".55" transform="rotate(28 ${x-r*.38} ${y-r*.5})"/>
  <text x="${x}" y="${y+r*.34}" text-anchor="middle" font-size="${txt.startsWith('+')?r*.8:r*.95}" fill="#fff" class="bt">${esc(txt)}</text></g>`;}
 
-function stage(k){
+function stage(k,x){
  const cap=Math.max(5,...k.rewards.map(r=>r.n)), W=206,H=296,x0=259,y0=446; let s=60;
  const fit=q=>{const c=Math.floor(W/q),rows=Math.floor((H-q)/(q*.86))+1;let n=0;for(let i=0;i<rows;i++)n+=c-(i%2);return n;};
  while(s>12&&fit(s)<cap)s-=.5;
@@ -67,14 +67,14 @@ function stage(k){
  list.slice().reverse().forEach((b,i)=>{bl+=balloon(b[0][0],b[0][1],33,b[1],b[2],hx,hy,i);});
  const say=tl.length?'':`<g class="say"><path d="M34 88 h170 a26 26 0 0 1 26 26 v54 a26 26 0 0 1 -26 26 h-62 l-22 30 l-6 -30 h-80 a26 26 0 0 1 -26 -26 v-54 a26 26 0 0 1 26 -26Z" fill="#fff"/><text x="119" y="133" text-anchor="middle" font-size="27" fill="#3b2a63">Shall we get</text><text x="119" y="167" text-anchor="middle" font-size="27" fill="#3b2a63">some stars?</text></g>`;
  return `<svg class="stg" viewBox="0 0 500 470" aria-hidden="true"><defs><g id="fhst"><polygon points="${starPts(88,50)}" fill="#ffcb1f" stroke="#e89a00" stroke-width="18" stroke-linejoin="round"/><polygon points="${starPts(52,30)}" fill="#ffe27a" transform="translate(-6 -8)"/></g></defs>
- <ellipse cx="362" cy="458" rx="128" ry="11" fill="#000" opacity=".16"/><ellipse cx="107" cy="460" rx="80" ry="9" fill="#000" opacity=".16"/>
+ ${x?tree(224,452,100):''}<ellipse cx="362" cy="458" rx="128" ry="11" fill="#000" opacity=".16"/><ellipse cx="107" cy="460" rx="80" ry="9" fill="#000" opacity=".16"/>
  <path d="M272 108 C272 140 246 142 246 178 V424 Q246 456 278 456 H446 Q478 456 478 424 V178 C478 142 452 140 452 108Z" fill="#fff" opacity=".34"/>
  <g class="pile">${out}</g>
  <path d="M272 108 C272 140 246 142 246 178 V424 Q246 456 278 456 H446 Q478 456 478 424 V178 C478 142 452 140 452 108Z" fill="none" stroke="#fff" stroke-width="8" opacity=".95"/>
  <path d="M266 190 V404" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".6"/>
- <rect x="256" y="90" width="212" height="28" rx="14" fill="#fff"/><rect x="256" y="106" width="212" height="12" rx="6" fill="#c6e4f8"/>
+ <rect x="256" y="90" width="212" height="28" rx="14" fill="#fff"/><rect x="256" y="106" width="212" height="12" rx="6" fill="#c6e4f8"/>${x?`<path d="M252 96 Q256 72 290 78 Q320 62 350 76 Q390 60 420 74 Q462 66 472 96 Q468 104 460 98 Q450 108 440 98 Q420 106 400 98 Q370 108 350 98 Q320 108 300 98 Q276 106 264 98 Q256 104 252 96Z" fill="#fff"/>${elf(420,66,.78,'#2f9e44',1,'sit')}`:''}
  <rect class="jt" data-act="count" x="240" y="84" width="244" height="380" fill="transparent"/>
- ${bl}${say}<g transform="translate(107 356) scale(.92)">${buddy(k.theme,k.acc)}</g></svg>`;}
+ ${bl}${say}<g transform="translate(107 356) scale(.92)">${buddy(k.theme,k.acc,x)}</g></svg>`;}
 
 const CSS=`
 :host([calm]) *{animation:none!important}
@@ -82,6 +82,14 @@ const CSS=`
 *{box-sizing:border-box;margin:0}button{font:inherit;border:0;cursor:pointer;color:inherit;-webkit-touch-callout:none}
 .w{position:relative;--u:1px;--ut:1px;height:calc(100vh - var(--header-height,56px));overflow:hidden;color:#33235c;background:linear-gradient(#4db4ff,#9fdcff 38%,#e2f6ff 60%);isolation:isolate}
 .w.night{background:linear-gradient(#1d1c5c,#4a3b9c 42%,#a876c9 64%)}
+.w.xmas{background:linear-gradient(#5fb4f2,#b9e0ff 40%,#eef8ff 62%)}.w.xmas.night{background:linear-gradient(#0d1540,#24357e 44%,#5f6fc0 66%)}
+.bgx,.sn,.gl{display:none}.w.xmas .gl{display:block}
+.gl{position:absolute;top:0;left:0;right:0;height:calc(34*var(--ut));pointer-events:none;z-index:0}.gl svg{position:absolute;top:0;left:0;width:100%;height:100%}.gl i{position:absolute;width:calc(11*var(--ut));height:calc(15*var(--ut));margin:calc(-2*var(--ut)) 0 0 calc(-5.5*var(--ut));border-radius:50% 50% 45% 45%;box-shadow:0 0 calc(8*var(--ut)) rgba(255,255,220,.8)}.w.xmas .bgx{display:block}.w.xmas .bg:not(.bgx){display:none}.w.xmas .sn{display:block}
+.sn{position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;overflow:hidden}.sn i{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 4px rgba(255,255,255,.8);animation:fall var(--t) linear infinite}
+@keyframes fall{from{transform:translate(0,-60vh)}to{transform:translate(var(--dx),60vh)}}
+.fl{animation:twinkle 1.6s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:1}to{opacity:.35}}
+.w.xmas.night .fl{filter:drop-shadow(0 0 7px rgba(255,255,230,.9))}
+.elf.sit .wave{transform-origin:-22px -24px;animation:wave 2.4s ease-in-out infinite}@keyframes wave{0%,70%,100%{transform:rotate(0)}80%,90%{transform:rotate(40deg)}}
 .bg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:-2}.cl{position:absolute;z-index:-1;width:190px;opacity:.9;animation:drift 90s linear infinite}.night .cl{opacity:.28}
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1340px)}}
 .top{display:flex;align-items:center;justify-content:center;height:calc(92*var(--ut));position:relative}
@@ -164,6 +172,38 @@ input{font:inherit;font-size:23px;color:#33235c;border:3px solid #d5caf5;border-
 .w.side .ts{grid-column:2;grid-row:1/span 4;align-content:center;padding-top:calc(10*var(--u));padding-bottom:calc(12*var(--u))}
 .w.scroll.side .stw{height:calc(300*var(--u))}
 `;
+// ---- Snowy Christmas (Grown-ups › This screen). Our own elves, trees with fairy lights, an igloo and falling snow.
+const LIGHTS=['#ff4d6d','#ffd43b','#4dabf7','#69db7c','#da77f2','#ff922b'];
+// An elf sitting with legs dangling (x,y = seat). c = tunic colour. Original design.
+const elf=(x,y,s,c='#2f9e44',flip=1,cls='')=>`<g class="elf ${cls}" transform="translate(${x} ${y}) scale(${s*flip} ${s})">
+ <g stroke-linecap="round"><path d="M-12 0 Q-16 26 -10 44" stroke="#e03131" stroke-width="10" fill="none"/><path d="M-12 0 Q-16 26 -10 44" stroke="#fff" stroke-width="10" stroke-dasharray="6 6" fill="none"/>
+ <path d="M12 0 Q16 26 12 44" stroke="#e03131" stroke-width="10" fill="none"/><path d="M12 0 Q16 26 12 44" stroke="#fff" stroke-width="10" stroke-dasharray="6 6" fill="none"/></g>
+ <path d="M-20 44 Q-10 38 -4 46 Q-8 52 -22 50 Q-30 46 -26 40Z" fill="${c}"/><path d="M4 46 Q12 38 22 44 Q30 40 28 48 Q22 52 6 52Z" fill="${c}"/>
+ <path d="M-24 2 Q-26 -34 0 -38 Q26 -34 24 2Z" fill="${c}"/><path d="M-24 2 H24" stroke="#5c3a1e" stroke-width="7"/><rect x="-5" y="-2" width="10" height="8" rx="2" fill="#ffd43b"/>
+ <path d="M-20 -32 L-12 -24 L-4 -32 L4 -24 L12 -32 L20 -24" stroke="#e03131" stroke-width="6" fill="none" stroke-linejoin="round"/>
+ <path class="wave" d="M-22 -24 Q-40 -10 -36 8" stroke="#ffd8b5" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M22 -24 Q40 -10 34 8" stroke="#ffd8b5" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M-26 -62 L-42 -74 L-24 -54Z M26 -62 L42 -74 L24 -54Z" fill="#ffc9a3"/>
+ <circle cy="-58" r="26" fill="#ffd8b5"/><circle cx="-9" cy="-60" r="3.6" fill="#2b1b4a"/><circle cx="9" cy="-60" r="3.6" fill="#2b1b4a"/>
+ <circle cx="-15" cy="-50" r="5" fill="#ff8fa3" opacity=".8"/><circle cx="15" cy="-50" r="5" fill="#ff8fa3" opacity=".8"/><path d="M-8 -48 Q0 -40 8 -48" stroke="#7a1f3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <path d="M-28 -70 Q-6 -126 34 -118 Q12 -108 22 -72Z" fill="#e03131"/><circle cx="36" cy="-118" r="7" fill="#ffd43b"/><path d="M-30 -72 Q0 -84 30 -72" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+// Just a head and hat, for peeking round things.
+const peek=(x,y,s,flip=1)=>`<g class="elf peek" transform="translate(${x} ${y}) scale(${s*flip} ${s})"><path d="M-26 -62 L-42 -74 L-24 -54Z M26 -62 L42 -74 L24 -54Z" fill="#ffc9a3"/><circle cy="-58" r="26" fill="#ffd8b5"/><circle cx="-9" cy="-60" r="3.6" fill="#2b1b4a"/><circle cx="9" cy="-60" r="3.6" fill="#2b1b4a"/><circle cx="-15" cy="-50" r="5" fill="#ff8fa3" opacity=".8"/><circle cx="15" cy="-50" r="5" fill="#ff8fa3" opacity=".8"/><path d="M-8 -48 Q0 -40 8 -48" stroke="#7a1f3d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-28 -70 Q-6 -126 34 -118 Q12 -108 22 -72Z" fill="#2f9e44"/><circle cx="36" cy="-118" r="7" fill="#fff"/><path d="M-30 -72 Q0 -84 30 -72" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="-30" cy="-40" r="9" fill="#ffd8b5"/></g>`;
+const tree=(x,y,h)=>{const w=h*.62;let t='',lights='';
+ [[0,1],[.3,.82],[.56,.62]].forEach(([o,k],i)=>{const ty=y-h*o,tw=w*k,th=h*.5;t+=`<path d="M${x} ${ty-th} L${x+tw/2} ${ty} Q${x} ${ty+14} ${x-tw/2} ${ty}Z" fill="${i%2?'#2b8a3e':'#2f9e44'}"/><path d="M${x-tw/2} ${ty} Q${x-tw/4} ${ty-14} ${x} ${ty-4} Q${x+tw/4} ${ty-14} ${x+tw/2} ${ty} Q${x} ${ty+14} ${x-tw/2} ${ty}Z" fill="#fff" opacity=".9"/>`;
+  for(let j=0;j<5;j++){const f=(j+.5)/5,lx=x-tw/2*.86+tw*.86*f,ly=ty-th*.38+Math.abs(f-.5)*th*.3;lights+=`<circle class="fl" cx="${lx.toFixed(0)}" cy="${ly.toFixed(0)}" r="${(h/38).toFixed(1)}" fill="${LIGHTS[(i*5+j)%6]}" style="animation-delay:${((i*5+j)*.37%2).toFixed(2)}s"/>`;}});
+ return `<rect x="${x-h*.05}" y="${y-6}" width="${h*.1}" height="${h*.14}" rx="4" fill="#8a5a2b"/>${t}${lights}<polygon points="${starPts(h*.09,h*.045)}" transform="translate(${x} ${y-h*1.08})" fill="#ffd43b" stroke="#f08c00" stroke-width="4" stroke-linejoin="round"/>`;};
+const igloo=(x,y,k,f,who='')=>`<g transform="translate(${x} ${y}) scale(${k*f} ${k})"><path d="M-150 0 A150 130 0 0 1 150 0Z" fill="#fff"/><path d="M-150 0 A150 130 0 0 1 150 0" fill="none" stroke="#bcd7ee" stroke-width="6"/><path d="M-138 -44 H138 M-104 -88 H104 M-58 -120 H58 M-80 0 V-44 M10 0 V-44 M100 0 V-44 M-40 -44 V-88 M50 -44 V-88 M-20 -88 V-120 M30 -88 V-120" stroke="#bcd7ee" stroke-width="5"/><path d="M60 0 V-50 A46 46 0 0 1 152 -50 V0Z" fill="#fff" stroke="#bcd7ee" stroke-width="5"/><path d="M78 0 V-44 A28 28 0 0 1 134 -44 V0Z" fill="#3b4b7a"/>${who}</g>`;
+const BGX=`<svg class="bg bgx" viewBox="0 0 1080 1860" preserveAspectRatio="xMidYMax slice">
+ <path d="M0 860 Q260 700 560 830 T1080 790 V1860 H0Z" fill="#f8fcff"/>
+ <g opacity=".8">${tree(70,800,120)}${tree(150,770,90)}${tree(930,800,130)}${tree(1020,790,95)}${tree(520,822,80)}</g>
+ <path d="M0 1010 Q300 880 640 990 T1080 960 V1860 H0Z" fill="#e6f2fc"/>
+ ${igloo(300,836,.55,1,peek(106,30,.9))}
+ ${igloo(770,822,.5,-1)}
+ <path d="M0 1390 Q340 1270 700 1370 T1080 1340 V1860 H0Z" fill="#d2e6f7"/></svg>`;
+// Fairy lights strung along the top of the screen, where nothing covers them.
+const GARLAND=`<div class="gl"><svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="${Array.from({length:8},(_,i)=>`${i?'':'M0 4 '}Q${i*125+62.5} 44 ${(i+1)*125} 4`).join(' ')}" fill="none" stroke="#2b3a55" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${Array.from({length:32},(_,i)=>{const f=(i+.5)/32,seg=(f*8)%1,y=4+40*2*seg*(1-seg)*0.98;return `<i class="fl" style="left:${(f*100).toFixed(2)}%;top:calc(${y.toFixed(1)} / 40 * 100%);background:${LIGHTS[i%6]};animation-delay:${(i*.37%2).toFixed(2)}s"></i>`;}).join('')}</div>`;
+const SNOW=`<div class="sn">${Array.from({length:42},(_,i)=>`<i style="left:${(rnd(i+500)*100).toFixed(1)}%;top:${(rnd(i+900)*100).toFixed(1)}%;--z:${(4+rnd(i+300)*9).toFixed(1)}px;--t:${(7+rnd(i+700)*9).toFixed(1)}s;--dx:${((rnd(i+40)-.5)*80).toFixed(0)}px;animation-delay:-${(rnd(i+60)*16).toFixed(1)}s"></i>`).join('')}</div>`;
+const SANTA=`<g transform="translate(-4,-84) rotate(-12)"><path d="M-42 6 Q-20 -64 40 -48 Q20 -30 34 6Z" fill="#e03131"/><circle cx="44" cy="-50" r="13" fill="#fff"/><path d="M-46 8 Q0 -10 44 8" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
 const BG=`<svg class="bg" viewBox="0 0 1080 1860" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke-width="30" opacity=".62"><path d="M-70 1000 A610 760 0 0 1 1150 1000" stroke="#ff6b6b"/><path d="M-40 1000 A580 730 0 0 1 1120 1000" stroke="#ffa94d"/><path d="M-10 1000 A550 700 0 0 1 1090 1000" stroke="#ffe066"/><path d="M20 1000 A520 670 0 0 1 1060 1000" stroke="#69db7c"/><path d="M50 1000 A490 640 0 0 1 1030 1000" stroke="#4dabf7"/><path d="M80 1000 A460 610 0 0 1 1000 1000" stroke="#b197fc"/></g><path d="M0 860 Q260 700 560 830 T1080 790 V1860 H0Z" fill="#8fdc7c"/><path d="M0 1010 Q300 880 640 990 T1080 960 V1860 H0Z" fill="#6cc95f"/><path d="M0 1390 Q340 1270 700 1370 T1080 1340 V1860 H0Z" fill="#4fb254"/></svg>`;
 const cloud=(t,s,d)=>`<svg class="cl" style="top:${t}px;width:${190*s}px;animation-delay:${d}s" viewBox="0 0 190 90"><path d="M30 84a28 28 0 0 1 2-56 42 42 0 0 1 78-8 32 32 0 0 1 48 22 22 22 0 0 1 2 42Z" fill="#fff"/></svg>`;
 const STAR=`<svg viewBox="-110 -110 220 220"><polygon points="${starPts(88,50)}" fill="#ffcb1f" stroke="#e89a00" stroke-width="18" stroke-linejoin="round"/><polygon points="${starPts(52,30)}" fill="#ffe27a" transform="translate(-6 -8)"/></svg>`;
@@ -185,7 +225,8 @@ class StarsCard extends HTMLElement{
  connectedCallback(){if(this._h)this.sub();if(this._rz){addEventListener('resize',this._rz);this._fit=null;this.fit();}try{if(window.speechSynthesis&&!this._vc){this._vc=()=>{if(this.mode==='grown'){this.pull();this.gSheet();}};speechSynthesis.addEventListener('voiceschanged',this._vc);}}catch(e){}this._t=setInterval(()=>this.tick(),30000);this._v=()=>{if(!document.hidden)this.tick();};document.addEventListener('visibilitychange',this._v);if(this.shadowRoot)this.tick();}
  disconnectedCallback(){this.unsub();this.countEnd();if(this._rz)removeEventListener('resize',this._rz);clearTimeout(this._il);if(this.shadowRoot)this.close();clearInterval(this._t);clearInterval(this._pt);document.removeEventListener('visibilitychange',this._v);this.stopFx();}
  calm(){return this.ls('calm',!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);}
- tick(){this.toggleAttribute('calm',this.calm());const h=new Date().getHours();this.$('.w')?.classList.toggle('night',h>=19||h<6);const d=DAY(Date.now());if(this._d!==d){this._d=d;this.k={};}this.sync();}
+ xmas(){return !!this.ls('xmas',false);}
+ tick(){this.toggleAttribute('calm',this.calm());this.$('.w')?.classList.toggle('xmas',this.xmas());const h=new Date().getHours();this.$('.w')?.classList.toggle('night',h>=19||h<6);const d=DAY(Date.now());if(this._d!==d){this._d=d;this.k={};}this.sync();}
  $(s){return this.shadowRoot?.querySelector(s);}
  set hass(h){this._h=h;if(!this.shadowRoot)this.build();if(this.isConnected)this.sub();this.sync();}
  read(id){const x=this.child(id);if(!x)return null;const a=x.chart,d=DAY(Date.now());
@@ -211,7 +252,7 @@ class StarsCard extends HTMLElement{
   w.style.setProperty('--u',u+'px');w.style.setProperty('--ut',ut+'px');w.style.setProperty('--cols',pick.tabs?1:pick.cols);
   w.style.setProperty('--tmin',tm+'px');w.style.setProperty('--th',th+'px');w.style.height=scroll?'':H+'px';w.style.minHeight=scroll?H+'px':'';this.tabs=pick.tabs;}
  build(){const r=this.attachShadow({mode:'open'});
-  r.innerHTML=`<style>${CSS}</style><div class="w">${BG}${cloud(30,1,-20)}${cloud(150,.7,-62)}${cloud(330,.85,-41)}<div class="top"><h1>${'Star Time!'.split('').map((c,i)=>c===' '?'&nbsp;':`<span style="animation-delay:${i*.13}s">${c}</span>`).join('')}</h1><button class="gu" data-act="lock">🔒 Grown-ups</button></div><div class="sw"></div><div class="kids"></div><div class="tst" hidden></div></div><div class="ov" id="slider" hidden></div><div class="pt" hidden></div><div class="cn" hidden></div><div class="fx"></div>`;
+  r.innerHTML=`<style>${CSS}</style><div class="w">${BG}${BGX}${SNOW}${GARLAND}${cloud(30,1,-20)}${cloud(150,.7,-62)}${cloud(330,.85,-41)}<div class="top"><h1>${'Star Time!'.split('').map((c,i)=>c===' '?'&nbsp;':`<span style="animation-delay:${i*.13}s">${c}</span>`).join('')}</h1><button class="gu" data-act="lock">🔒 Grown-ups</button></div><div class="sw"></div><div class="kids"></div><div class="tst" hidden></div></div><div class="ov" id="slider" hidden></div><div class="pt" hidden></div><div class="cn" hidden></div><div class="fx"></div>`;
   this._d=DAY(Date.now());
   r.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault();});
   r.addEventListener('pointerdown',e=>this.down(e));['pointerup','touchend','click'].forEach(n=>r.addEventListener(n,()=>this.wake(),{passive:true}));['pointerup','pointercancel'].forEach(n=>r.addEventListener(n,()=>this.up()));
@@ -240,7 +281,7 @@ class StarsCard extends HTMLElement{
   let pc=0;if(rw.length){let i=rw.findIndex(r=>r.n>k.total);if(i<0)pc=100;else if(i>0)pc=((i-1)+(k.total-rw[i-1].n)/(rw[i].n-rw[i-1].n))/(rw.length-1)*100;}
   const tiles=k.jobs.map((j,i)=>{const c=TILE[i%TILE.length],n=k.today.filter(e=>e.l===j.l).reduce((s,e)=>s+e.n,0);return `<button class="t" style="--a:${c[0]};--b:${c[1]}" data-hold="job" data-v="${esc(j.id)}">${j.n>1?`<span class="wt">${j.n} ⭐</span>`:''}<span class="e">${esc(em(j.e))}</span><span>${esc(j.l)}</span><span class="d">${n?(n>5?'⭐ × '+n:'⭐'.repeat(n)):''}</span></button>`;}).join('');
   el.style.setProperty('--n',(THEME[k.theme]||THEME.purple).name);
-  el.innerHTML=`<div class="nm"><b>${esc(k.name)}</b><div class="tot">${k.total}${STAR}</div></div><div class="stw">${stage(k)}</div>${nx}<div class="tr">${rw.length>1?`<div class="ln"><i style="width:${pc}%"></i></div>`:''}${rw.map(r=>`<button class="nd ${k.claims[r.id]?'on had':r.n<=k.total?'on rdy':''}" data-act="rew" data-v="${esc(r.id)}"><u>${esc(em(r.e))}</u><em>${k.claims[r.id]?'✓':r.n}</em></button>`).join('')}</div><div class="ts">${tiles}<button class="t x ${k.jobs.length%2?'':'wide'}" data-act="else"><span class="e">✨</span><span>Something else</span></button></div>`;}
+  el.innerHTML=`<div class="nm"><b>${esc(k.name)}</b><div class="tot">${k.total}${STAR}</div></div><div class="stw">${stage(k,this.xmas())}</div>${nx}<div class="tr">${rw.length>1?`<div class="ln"><i style="width:${pc}%"></i></div>`:''}${rw.map(r=>`<button class="nd ${k.claims[r.id]?'on had':r.n<=k.total?'on rdy':''}" data-act="rew" data-v="${esc(r.id)}"><u>${esc(em(r.e))}</u><em>${k.claims[r.id]?'✓':r.n}</em></button>`).join('')}</div><div class="ts">${tiles}<button class="t x ${k.jobs.length%2?'':'wide'}" data-act="else"><span class="e">✨</span><span>Something else</span></button></div>`;}
  kidOf(el){return el.closest('.kid')?.dataset.k||this.ovK;}
  // ---- press and hold
  down(e){this.idle();if(e.target&&(!this._spk||this.ac?.state!=='running'))['touchend','pointerup'].forEach(n=>e.target.addEventListener(n,()=>this.wake(),{once:true,passive:true}));if(this.hd)return;const b=e.target.closest('[data-hold]');if(!b||e.button>0)return;this.au();this.hd={b,x:e.clientX,y:e.clientY,t:setTimeout(()=>{this.hd=null;b.classList.remove('h');this._sup=Date.now();this.held(b);},HOLD)};b.classList.add('h');if(b.dataset.hold==='job')this.snd('charge');}
@@ -318,7 +359,7 @@ class StarsCard extends HTMLElement{
   <p style="font-size:19px;color:#6d6291">Only if the name sounds wrong. Try splitting it up (Ma-tilda), or spelling it like a word that rhymes. The name on screen stays the same. Voices differ, so test on the screen that will do the talking.</p>
   ${(()=>{const vs=this.voices(),cur=this.voice()?.name||'';if(!vs.length)return '<p style="font-size:19px;color:#6d6291">This screen has no voices, so it will play sounds only.</p>';const en=vs.filter(x=>/^en/i.test(x.lang)),rest=vs.filter(x=>!/^en/i.test(x.lang));
    return `<div class="rw"><span style="font-size:22px">Voice on this screen</span><select class="gr" data-voice>${[...en,...rest].map(x=>`<option value="${esc(x.name)}" ${x.name===cur?'selected':''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')}</select></div>`;})()}
-  <h3>This screen</h3><div class="rw"><button class="b gr ${s?'sel':''}" data-act="snd">Sounds ${s?'on':'off'}</button><button class="b gr ${v?'sel':''}" data-act="voice">Voice ${v?'on':'off'}</button><button class="b gr ${this.calm()?'':'sel'}" data-act="calm">${this.calm()?'Calm: little movement':'Lively: full movement'}</button></div><p style="font-size:19px;color:#6d6291">Always quiet from ${esc(String(this.snap?.quiet_start||'20:00').slice(0,5))} to ${esc(String(this.snap?.quiet_end||'06:00').slice(0,5))}. Change this in Star Time's settings.</p>
+  <h3>This screen</h3><div class="rw"><button class="b gr ${s?'sel':''}" data-act="snd">Sounds ${s?'on':'off'}</button><button class="b gr ${v?'sel':''}" data-act="voice">Voice ${v?'on':'off'}</button><button class="b gr ${this.calm()?'':'sel'}" data-act="calm">${this.calm()?'Calm: little movement':'Lively: full movement'}</button></div><div class="rw"><button class="b gr ${this.xmas()?'sel':''}" data-act="xmas">❄️ Snowy Christmas ${this.xmas()?'on':'off'}</button></div><p style="font-size:19px;color:#6d6291">Always quiet from ${esc(String(this.snap?.quiet_start||'20:00').slice(0,5))} to ${esc(String(this.snap?.quiet_end||'06:00').slice(0,5))}. Change this in Star Time's settings.</p>
   <h3>Change the PIN</h3><div class="rw"><input class="gr" data-np="1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="New PIN"><input class="gr" data-np="2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="Again"><button class="b" data-act="pin">Change</button></div>
   <p style="font-size:19px;color:#6d6291">Forgotten it? A Home Assistant admin can set a new one in Star Time's settings.</p>
   <h3>Start again</h3><button class="b no" data-act="reset">${this.arm==='reset'?`Tap again: ${esc(k.name)} goes back to 0`:`New chart for ${esc(k.name)}`}</button>`,'grown');}
@@ -348,6 +389,7 @@ class StarsCard extends HTMLElement{
   else if(a==='add'){const n=d[v];n.push({id:(v[0])+Date.now().toString(36),e:v==='jobs'?'🌟':'🎁',l:'',n:v==='jobs'?1:(+(n[n.length-1]?.n)||0)+10});}
   else if(a==='snd'||a==='voice')this.lsSet(a,!this.ls(a,innerWidth>=1000));
   else if(a==='calm'){this.lsSet('calm',!this.calm());this.tick();}
+  else if(a==='xmas'){this.lsSet('xmas',!this.xmas());this.k={};this.tick();}
   else if(a==='pin'){const [p1,p2]=[1,2].map(n=>this.$(`input[data-np="${n}"]`)?.value||'');
    if(!/^\d{4,8}$/.test(p1))return this.toast('Use 4 to 8 numbers');if(p1!==p2)return this.toast("The two PINs don't match");
    if(Object.keys(this.dr).some(i=>this.dirty(i)))return this.toast('Save or undo your other changes first');
